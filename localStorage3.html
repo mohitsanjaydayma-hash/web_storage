@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        let a = "mohit";
+        let b = "Anish";
+        let c =  "Parth";
+        localStorage.setItem("a",a);
+        localStorage.setItem("b",b);
+        localStorage.setItem("c",c);
+
+        console.log(`Current length of the local storage is: ${localStorage.length}`)
+
+        for(let i =0; i<localStorage.length;i++){
+            let keyName = localStorage.key(i);
+            let value = localStorage.getItem(keyName);
+            console.log(`Key ${i}: ${keyName} => ${value}`);
+        }
+        localStorage.clear();
+
+        console.log(`Length of the local storage after clearing it ${localStorage.length}`);
+
+
+    </script>
+</body>
+</html>

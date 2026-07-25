@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let obj = {
+            name:"Mohit",
+            age:29,
+            address:{
+                city:"Nanded",
+                State:"Maharashtra"
+            }
+        }
+        localStorage.setItem("obj",JSON.stringify(obj));
+
+        let returnobj = localStorage.getItem("obj");
+        let ans = JSON.parse(returnobj);
+
+        console.log(ans.address.city);
+
+    </script>
+</body>
+</html>

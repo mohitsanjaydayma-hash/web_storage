@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    
+const step = 2;
+const draft = {
+  title: "Trippy Tours Booking",
+  destination: "Manali",
+  travelers: 2
+};
+
+function saveFormState(step, draft) {
+  sessionStorage.setItem("form_step", String(step));
+  sessionStorage.setItem("form_draft", JSON.stringify(draft)); 
+}
+
+saveFormState(step, draft);
+
+function loadFormState() {
+  const savedStep = sessionStorage.getItem("form_step");
+  const savedDraftRaw = sessionStorage.getItem("form_draft");
+
+  if (savedStep === null || savedDraftRaw === null) {
+    return null;
+  }
+
+  const parsedStep = Number(savedStep);
+  const parsedDraft = JSON.parse(savedDraftRaw);
+
+  return { step: parsedStep, draft: parsedDraft };
+}
+
+const restored = loadFormState();
+console.log(restored.step === step);
+console.log(restored.draft.title === draft.title);
+console.log(restored.draft.title); 
+    </script>
+</body>
+</html>

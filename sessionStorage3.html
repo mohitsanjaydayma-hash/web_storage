@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+        // SCENARIO: A multi-step booking form (e.g. Trippy Tours) where the user
+// progresses through steps - destination -> dates -> traveler details ->
+// payment - but may not finish in a single visit.
+//
+// WHY sessionStorage IS THE RIGHT CHOICE HERE (over localStorage):
+//
+// 1. The data is only meant to be temporary. A booking draft is only
+//    relevant while the user is actively filling out the form during that
+//    one visit. If they close the browser and return the next day, showing
+//    a stale draft (outdated dates, old pricing) would just be confusing -
+//    it's better for them to start fresh.
+//
+// 2. It cleans up after itself automatically. sessionStorage is wiped the
+//    moment the tab is closed, so there's no need to write extra logic to
+//    detect and delete stale/expired drafts. localStorage persists
+//    indefinitely, so that expiry-checking logic would have to be built
+//    manually.
+//
+// 3. It keeps tabs isolated from each other. If the user opens two tabs -
+//    say, booking a trip to Manali in one and Goa in another -
+//    sessionStorage gives each tab its own separate draft. localStorage is
+//    shared across all tabs on the same origin, so both tabs would end up
+//    overwriting the same data, corrupting one booking with the other.
+//
+// In short: sessionStorage fits when data is short-lived, tab-specific,
+// and doesn't need to survive beyond the current visit. localStorage would
+// be the right choice instead for data that genuinely needs to persist
+// across sessions and be shared across tabs - like a saved theme
+// preference or a list of recently viewed destinations.
+
+    </script>
+</body>
+</html>

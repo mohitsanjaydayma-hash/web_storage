@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function writeToLocalStorage() {
+        localStorage.setItem("user_theme", "dark");
+        console.log("Written 'user_theme' to localStorage ✅");
+    }
+
+    writeToLocalStorage();
+
+    function checkIndependence() {
+        const fromLocal = localStorage.getItem("user_theme");
+        const fromSession = sessionStorage.getItem("user_theme");
+
+        console.log("localStorage value:", fromLocal);      
+        console.log("sessionStorage value:", fromSession);  
+        const isIndependent = fromLocal !== null && fromSession === null;
+        console.log("Stores are independent?", isIndependent); // true
+        
+        return isIndependent;
+    }
+    checkIndependence();
+
+    
+    </script>
+</body>
+</html>
